@@ -18,7 +18,7 @@ These are best-epoch scores, chosen on the same validation set they are reported
 
 ## Why I became suspicious
 
-The predictions barely changed between sentences. Only 30 of my 434 word clusters were ever predicted, and 7 of them appeared for all 79 sentences. The model might be giving nearly the same answer whatever the EEG. I tested this in two ways:
+My score was slightly higher than the paper's, which made me doubt it. The predictions also barely changed between sentences.. Only 30 of my 434 word clusters were ever predicted, and 7 of them appeared for all 79 sentences. The model might be giving nearly the same answer whatever the EEG. I tested this in two ways:
 
 1. **Constant output:** predict the average training-set unit for every sentence, without using EEG.
 2. **Shuffled EEG:** pair each sentence with another sentence's EEG, 10,000 times.
