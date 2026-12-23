@@ -1,0 +1,87 @@
+# All experiment parameters. Relative paths are resolved from the repository root.
+# The data/runtime/train/model/retrieval/loss sections use the upstream schema.
+paths:
+  upstream_dir: third_party/BrainMosaic_ICLR26
+  raw_mat: data/raw/resultsZAB_SR.mat
+
+preprocess:
+  raw_field: rawData
+  val_ratio: 0.2
+  split_seed: 42
+  embedding_model: Qwen/Qwen3-Embedding-8B
+  embedding_batch_size: 1
+  embedding_max_length: 128
+  truncate_dim: 256
+  cluster_sim_threshold: 0.78
+
+evaluation:
+  uma_threshold: 0.82
+  n_permutations: 10000
+  permutation_seed: 0
+  length_groups: 10  # about 8 sentences each
+
+data:
+  in_channels: 105
+  eeg_split_pattern: "{split}.pt"
+  eeg_scale: 1.0
+  normalize_token_emb: true
+  eeg_path: data/processed
+  segmentation_path: data/processed/text_labels/segmentation_final.csv
+  sent_emb_path: data/processed/text_assets_qwen3_8b/sentence_embeddings.pt
+  token_path: data/processed/token_bank_qwen3_8b
+
+runtime:
+  output_dir: outputs/baseline
+  device: cuda
+  seed: 42
+  num_workers: 0
+  batch_size: 32
+  resume: ""
+  eval: false
+  world_size: 1
+  dist_url: "env://"
+
+train:
+  lr: 0.0001
+  lr_backbone: 0.00001
+  weight_decay: 0.0001
+  epochs: 50
+  lr_drop: 50
+  clip_max_norm: 0.1
+
+model:
+  encoder: moderntcn
+  tcn_blocks_per_stage: [2]
+  tcn_large_kernel_per_stage: [25]
+  tcn_small_kernel_per_stage: [5]
+  tcn_ffn_ratio: 2.0
+  tcn_downsample_ratio: 1
+  tcn_stem_dim: 105
+  tcn_size: 64
+  tcn_use_revin: false
+  tcn_dropout: 0.0
+  enc_layers: 3
+  dec_layers: 6
+  hidden_dim: 256
+  dropout: 0.1
+  num_queries: 10
+  slot_dropout_p: 0.2
+
+retrieval:
+  top_k: 5
+  exist_threshold: 0.7
+  cos_threshold: 0.7
+
+loss:
+  embed_loss: both
+  tau: 0.07
+  lambda_infonce: 0.2
+  lambda_cos: 1.0
+  lambda_sent: 0.2
+  lambda_cls: 1.0
+  eos_coef: 0.3
+  cost_class: 1.0
+  cost_emb: 2.0
+  lambda_sentence_mode: 0.2
+  lambda_subjectivity: 0.2
+  lambda_semantic_focus: 0.2

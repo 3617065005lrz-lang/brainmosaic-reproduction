@@ -1,0 +1,45 @@
+experiment,metric,value,ci_low,ci_high,source
+constant_mean,UMA,0.7752,,,src/baselines.py
+constant_mean,MUS,0.9211,,,src/baselines.py
+constant_top10,UMA,0.7456,,,src/baselines.py
+constant_top10,MUS,0.9235,,,src/baselines.py
+zero_eeg,UMA,0.4024,,,src/baselines.py
+zero_eeg,MUS,0.8085,,,src/baselines.py
+shuffled_eeg,UMA,0.7565,0.7510,0.7618,"src/baselines.py, 10000 permutations"
+shuffled_eeg,UMA_p_value,0.0317,,,"src/baselines.py, 10000 permutations"
+shuffled_eeg,MUS,0.9083,0.9073,0.9092,"src/baselines.py, 10000 permutations"
+shuffled_eeg,MUS_p_value,0.0001,,,"src/baselines.py, 10000 permutations"
+shuffled_same_length,UMA,0.7608,0.7577,0.7645,"src/baselines.py, 10000 permutations"
+shuffled_same_length,UMA_p_value,0.4469,,,"src/baselines.py, 10000 permutations"
+shuffled_same_length,MUS,0.9111,0.9107,0.9115,"src/baselines.py, 10000 permutations"
+shuffled_same_length,MUS_p_value,0.0580,,,"src/baselines.py, 10000 permutations"
+model,UMA,0.7618,,,"src/evaluate.py, checkpoint epoch 12"
+model,MUS,0.9114,,,"src/evaluate.py, checkpoint epoch 12"
+model,UMA_ceiling,0.8331,,,"src/evaluate.py, checkpoint epoch 12"
+model,sentence_mode_acc,0.8734,,,"src/evaluate.py, checkpoint epoch 12"
+model,sentence_mode_majority_acc,0.8734,,,"src/evaluate.py, checkpoint epoch 12"
+model,subjectivity_acc,1.0000,,,"src/evaluate.py, checkpoint epoch 12"
+model,subjectivity_majority_acc,1.0000,,,"src/evaluate.py, checkpoint epoch 12"
+model,semantic_focus_acc,0.8354,,,"src/evaluate.py, checkpoint epoch 12"
+model,semantic_focus_majority_acc,0.8354,,,"src/evaluate.py, checkpoint epoch 12"
+retrain_1,UMA,0.7604,,,src/train.py log
+retrain_1,best_epoch,14.0000,,,src/train.py log
+retrain_2,UMA,0.7645,,,"second full run of scripts/run_all.sh, checkpoint epoch 9"
+retrain_2,MUS,0.9071,,,"second full run of scripts/run_all.sh, checkpoint epoch 9"
+retrain_2,best_epoch,9.0000,,,"second full run of scripts/run_all.sh, checkpoint epoch 9"
+retrain_2_zero_eeg,UMA,0.6635,,,"second full run of scripts/run_all.sh, checkpoint epoch 9"
+retrain_2_zero_eeg,MUS,0.8416,,,"second full run of scripts/run_all.sh, checkpoint epoch 9"
+retrain_2_shuffled_eeg,UMA,0.7558,0.7497,0.7604,"second full run of scripts/run_all.sh, checkpoint epoch 9"
+retrain_2_shuffled_eeg,UMA_p_value,0.0003,,,"second full run of scripts/run_all.sh, checkpoint epoch 9"
+retrain_2_shuffled_eeg,MUS,0.9048,0.9039,0.9056,"second full run of scripts/run_all.sh, checkpoint epoch 9"
+retrain_2_shuffled_eeg,MUS_p_value,0.0001,,,"second full run of scripts/run_all.sh, checkpoint epoch 9"
+retrain_2_shuffled_same_length,UMA,0.7611,0.7577,0.7645,"second full run of scripts/run_all.sh, checkpoint epoch 9"
+retrain_2_shuffled_same_length,UMA_p_value,0.0723,,,"second full run of scripts/run_all.sh, checkpoint epoch 9"
+retrain_2_shuffled_same_length,MUS,0.9070,0.9065,0.9074,"second full run of scripts/run_all.sh, checkpoint epoch 9"
+retrain_2_shuffled_same_length,MUS_p_value,0.2994,,,"second full run of scripts/run_all.sh, checkpoint epoch 9"
+original_training,UMA,0.7631,,,"training log, best of 50 epochs on the validation set"
+original_training,MUS,0.9115,,,"training log, epoch 12"
+original_training,best_epoch,12.0000,,,training log
+model_threshold_0.80,UMA,0.7752,,,src/evaluate.py and src/baselines.py with evaluation.uma_threshold=0.80
+constant_mean_threshold_0.80,UMA,0.7873,,,src/evaluate.py and src/baselines.py with evaluation.uma_threshold=0.80
+constant_top10_threshold_0.80,UMA,0.7658,,,src/evaluate.py and src/baselines.py with evaluation.uma_threshold=0.80

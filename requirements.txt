@@ -1,0 +1,12 @@
+# Versions used for the reported results (Python 3.11).
+# For CUDA 12.6, install torch first:
+#   pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+torch==2.13.0
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.6
+einops==0.8.2
+transformers==5.19.0
+matplotlib==3.11.2
+PyYAML==6.0.3
+packaging==26.3
