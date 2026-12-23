@@ -18,7 +18,7 @@ These are best-epoch scores, chosen on the same validation set they are reported
 
 ## Why I became suspicious
 
-My score was slightly higher than the paper's, which made me doubt it. The predictions also barely changed between sentences.. Only 30 of my 434 word clusters were ever predicted, and 7 of them appeared for all 79 sentences. The model might be giving nearly the same answer whatever the EEG. I tested this in two ways:
+My score was slightly higher than the paper's, which made me doubt it. The predictions also barely changed between sentences. Only 30 of my 434 word clusters were ever predicted, and 7 of them appeared for all 79 sentences. The model might be giving nearly the same answer whatever the EEG. I tested this in two ways:
 
 1. **Constant output:** predict the average training-set unit for every sentence, without using EEG.
 2. **Shuffled EEG:** pair each sentence with another sentence's EEG, 10,000 times.
@@ -40,7 +40,7 @@ The all-zero bar is an input the model never saw in training. Its score was unst
 
 **The constant output beats all three training runs.** It also wins at the paper's stated threshold of 0.80 (0.7873 vs 0.7752).
 
-The correct EEG pairing is slightly better than a random one (p = 0.03). That advantage disappears when I shuffle only among recordings of similar length (p = 0.45), so it may reflect reading time rather than meaning.
+The correct EEG pairing is slightly better than a random one (p = 0.03; p = 0.0003 for the second retrained model). When I shuffle only among recordings of similar length, the advantage shrinks and is no longer significant (p = 0.45 and p = 0.07). Much of it may therefore reflect reading time rather than meaning, although a small EEG effect cannot be ruled out.
 
 The constant output does well because many common units lie close to the average: 167 of the 434 clusters are within the 0.82 threshold of it.
 
@@ -66,6 +66,6 @@ pip install -r requirements.txt
 bash scripts/run_all.sh
 ```
 
-Prepare the data first: see [data/README.md](data/README.md). ZuCo data and my labels are not included, so you will need your own labels and your numbers will differ. All my results are in [results/metrics.csv](results/metrics.csv).
+Prepare the data first: see [data/README.md](data/README.md). ZuCo data and my labels are not included, so you will need your own labels and your numbers will differ. The main results are in [results/metrics.csv](results/metrics.csv).
 
 The official code has no licence, so it is downloaded at setup rather than copied here. My fixes are listed in [UPSTREAM_CHANGES.md](UPSTREAM_CHANGES.md). My own code is under the [MIT License](LICENSE).
